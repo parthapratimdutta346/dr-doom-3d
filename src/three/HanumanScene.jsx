@@ -175,7 +175,12 @@ export default function HanumanScene({
       atlasTexture = texture;
       uniforms.uAtlas.value = atlasTexture;
 
-      const data = await generateHanumanData(meta, `${import.meta.env.BASE_URL}hanuman-ref.jpg`);
+      const base = import.meta.env.BASE_URL;
+      const hanumanRefUrl =
+        base === './' && window.location.pathname.includes('sankat-mochan')
+          ? '../hanuman-ref.jpg'
+          : `${base}hanuman-ref.jpg`;
+      const data = await generateHanumanData(meta, hanumanRefUrl);
       if (disposed) return;
 
       basePlane = new THREE.PlaneGeometry(1, 1);

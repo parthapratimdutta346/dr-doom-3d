@@ -42,6 +42,8 @@ export default function App() {
   const [mode] = useState(() => {
     const param = new URLSearchParams(window.location.search).get('scene');
     if (param === 'flower' || param === 'hanuman' || param === 'doom') return param;
+    if (window.__INITIAL_SCENE__) return window.__INITIAL_SCENE__;
+    if (window.location.pathname.includes('sankat-mochan')) return 'hanuman';
     return 'doom';
   });
   const [isPlaying, setIsPlaying] = useState(true);
